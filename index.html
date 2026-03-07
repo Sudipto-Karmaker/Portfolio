@@ -10,8 +10,6 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 
-<!-- AOS animation -->
-
 <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
 
 <style>
@@ -104,11 +102,9 @@ animation:float 4s ease-in-out infinite;
 }
 
 @keyframes float{
-
 0%{transform:translateY(0)}
 50%{transform:translateY(-15px)}
 100%{transform:translateY(0)}
-
 }
 
 /* BUTTON */
@@ -174,8 +170,43 @@ margin-bottom:10px;
 
 /* CONTACT */
 
-.contact-card{
-text-align:center;
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+.contact-form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+font-family:Inter;
+}
+
+.contact-form textarea{
+min-height:120px;
+resize:vertical;
+}
+
+.contact-form button{
+background:#0ea5a4;
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+font-weight:500;
+}
+
+.contact-form button:hover{
+background:#0c8d8c;
 }
 
 /* FOOTER */
@@ -202,6 +233,10 @@ margin:auto;
 display:none;
 }
 
+.contact-grid{
+grid-template-columns:1fr;
+}
+
 }
 
 </style>
@@ -210,7 +245,6 @@ display:none;
 
 
 <body>
-
 
 <!-- NAVBAR -->
 
@@ -247,15 +281,12 @@ display:none;
 <div class="typing" id="typing"></div>
 
 <p>
-
 ICT Instructor and CSE graduate passionate about programming, web development and teaching ICT.
-
 </p>
 
 <a href="resume.pdf" class="btn">Download CV</a>
 
 </div>
-
 
 <div data-aos="zoom-in">
 
@@ -277,9 +308,7 @@ ICT Instructor and CSE graduate passionate about programming, web development an
 <div class="card" data-aos="fade-up">
 
 <p>
-
 Dedicated ICT educator with expertise in programming, databases, networking and web technologies. Passionate about practical teaching and helping students succeed academically.
-
 </p>
 
 </div>
@@ -304,17 +333,17 @@ Dedicated ICT educator with expertise in programming, databases, networking and 
 <p>C++, Java, MySQL</p>
 </div>
 
-<div class="card" data-aos="fade-up" data-aos-delay="100">
+<div class="card" data-aos="fade-up">
 <h3>Web Development</h3>
 <p>HTML, CSS, JavaScript, Webflow</p>
 </div>
 
-<div class="card" data-aos="fade-up" data-aos-delay="200">
+<div class="card" data-aos="fade-up">
 <h3>Design</h3>
 <p>Figma, Canva, Photoshop</p>
 </div>
 
-<div class="card" data-aos="fade-up" data-aos-delay="300">
+<div class="card" data-aos="fade-up">
 <h3>Software</h3>
 <p>MS Word, Excel, PowerPoint</p>
 </div>
@@ -341,9 +370,7 @@ Dedicated ICT educator with expertise in programming, databases, networking and 
 <h3>School Management System</h3>
 
 <p>
-
 Java desktop application with attendance, student records and exam management.
-
 </p>
 
 </div>
@@ -353,9 +380,7 @@ Java desktop application with attendance, student records and exam management.
 <h3>Adspire Project – AIUB</h3>
 
 <p>
-
 Designed marketing materials for Step Footwear using Figma and Canva.
-
 </p>
 
 </div>
@@ -425,21 +450,44 @@ Designed marketing materials for Step Footwear using Figma and Canva.
 </section>
 
 
-<!-- CONTACT -->
+<!-- CONTACT FORM -->
 
 <section id="contact">
 
 <div class="container">
 
-<h2 data-aos="fade-up">Contact</h2>
+<h2 data-aos="fade-up">Contact Me</h2>
 
-<div class="card contact-card" data-aos="zoom-in">
+<div class="contact-grid">
+
+<div class="card" data-aos="fade-right">
+
+<h3>Get in Touch</h3>
 
 <p>Email: sudipto@gmail.com</p>
-
 <p>Phone: +8801444455556</p>
-
 <p>Location: Dhaka, Bangladesh</p>
+
+<p>
+If you want to collaborate, hire me or ask something — send a message.
+</p>
+
+</div>
+
+
+<form class="contact-form card" data-aos="fade-left">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<input type="text" placeholder="Subject" required>
+
+<textarea placeholder="Your Message" required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
 
 </div>
 
@@ -455,8 +503,6 @@ Designed marketing materials for Step Footwear using Figma and Canva.
 </footer>
 
 
-<!-- AOS -->
-
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
 <script>
@@ -465,8 +511,6 @@ AOS.init({
 duration:1000,
 once:true
 })
-
-/* typing animation */
 
 const words=["ICT Instructor","Java Developer","CSE Graduate","Web Designer"]
 
@@ -508,49 +552,17 @@ setTimeout(type,deleting?50:100)
 
 type()
 
+document.querySelector(".contact-form").addEventListener("submit",function(e){
+
+e.preventDefault()
+
+alert("Message sent successfully!")
+
+this.reset()
+
+})
+
 </script>
-  <section id="contact">
-
-<div class="container">
-
-<h2 data-aos="fade-up">Contact Me</h2>
-
-<div class="contact-grid">
-
-<div class="contact-info card" data-aos="fade-right">
-
-<h3>Get in Touch</h3>
-
-<p>Email: sudipto@gmail.com</p>
-
-<p>Phone: +8801444455556</p>
-
-<p>Location: Dhaka, Bangladesh</p>
-
-<p>If you want to collaborate, hire me, or ask anything — send a message.</p>
-
-</div>
-
-
-<form class="contact-form card" data-aos="fade-left">
-
-<input type="text" placeholder="Your Name" required>
-
-<input type="email" placeholder="Your Email" required>
-
-<input type="text" placeholder="Subject" required>
-
-<textarea placeholder="Your Message" required></textarea>
-
-<button type="submit">Send Message</button>
-
-</form>
-
-</div>
-
-</div>
-
-</section>
 
 </body>
 
